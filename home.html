@@ -1,0 +1,31 @@
+<!-- jinja 2 : modèle flask nous permettant d'écrire du code dans html -->
+<!-- boucle for pour afficher les élements des différent post -->
+{% extends "layOut.html" %}
+{% block content %}
+  {% for post in posts.items %}
+    <article class="media content-section">
+      <img class="rounded-circle article-img"
+        src="{{ url_for('static', filename='image/' + post.auteur.image_file) }}" />
+      <div class="media-body">
+        <div class="article-metadata">
+          <a class="mr-2" href="{{url_for('user_posts', Prenoms  = post.auteur.Prenoms)}}">{{ post.auteur.Prenoms }}</a>
+          <small class="text-muted">{{ post.date_publication.strftime('%Y-%m-%d') }}</small>
+        </div>
+        <h2>
+          <a class="article-title" href="{{ url_for('post', post_id=post.id) }}">{{ post.titre }}</a>
+        </h2>
+        <p class="article-content">{{ post.contenu }}</p>
+      </div>
+    </article>
+  {% endfor %}
+   {% for page in posts.iter_pages(left_edge= 1, right_edge=1, left_current = 1 , right_current = 2) %}
+   {% if page %}
+    {% if page == posts.page %}
+
+    <a class="btn btn-secondary btn-sm m-1" href="{{ url_for('home', page=page) }}">{{ page }}</a>
+     {% else %}
+     <a class="btn btn-outline-secondary btn-sm m-1" href="{{ url_for('home', page=page) }}">{{ page }}</a>
+     {% endif %}
+   {% endif %}
+   {% endfor %}
+{% endblock %}

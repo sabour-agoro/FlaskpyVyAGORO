@@ -1,0 +1,62 @@
+{%extends "layOut.html" %} {%block content%}
+<div class="content-section">
+  <div class="media">
+    <img class="rounded-circle account-img" src="{{image_file}}" />
+    <div class="media-body">
+      <h2 class="account-heading"> {{current_user.Prenoms}} </h2>
+      <p class="text-secondary"> {{current_user.Email}} </p>
+    </div>
+  </div>
+<!-- aaa -->
+    <form method="post" action="" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+     <fieldset class="form-group">
+        <legend class="border-bottom mb-4"> Info sur le compte</legend>
+    <div class="form-group" >
+        {{ form.Prenoms.label(class="form-label") }}
+        {%if form.Prenoms.errors %}
+           {{ form.Prenoms(class="form-control form-control-lg is-invalid")}}
+           <div class="invalid-feedback"> 
+            {% for errors in form.Prenoms.errors%}
+                <span> {{errors}} </span>
+            {%endfor%}
+           </div>
+        {%else%}
+         {{ form.Prenoms(class="form-control") }}
+
+        {%endif%}
+    </div>
+    <div class="form-group">
+        {{ form.Email.label(class="form-label") }}
+      {%if form.Email.errors %}
+           {{ form.Email(class="form-control form-control-lg is-invalid")}}
+           <div class="invalid-feedback"> 
+            {% for errors in form.Email.errors  %}
+                <span> {{errors}} </span>
+            {%endfor%}
+           </div>
+        {%else%}
+         {{ form.Email(class="form-control") }}
+
+    {%endif%}
+        </div>
+    <div class="form-group">
+        {{ form.photo.label() }}
+        {{ form.photo( class = "form-control-file") }}
+        {%if form.photo.errors%}
+            {% for errors in form.photo.errors  %}
+                <span class="text-danger"> {{error}} </span> </br>
+            {%endfor%}
+        {%endif%}
+        
+   
+    </div>
+</fieldset>
+    <div class="form-group">
+        {{ form.soumettre(class="btn btn-primary") }}
+    </div>
+
+</form>
+
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+  {%extends "layOut.html" %}
+{%block content%} 
+ <div class="content-section">
+    <form method="post">
+    {{ form.hidden_tag() }}
+    <fieldset class="form-group">
+        <legend class="border-bottom mb-4"> Réinitialiser le mot de passe </legend>
+
+    <div class="form-group">
+        {{ form.Email.label(class="form-label") }}
+      {%if form.Email.errors %}
+           {{ form.Email(class="form-control form-control-lg is-invalid")}}
+           <div class="invalid-feedback"> 
+            {% for errors in form.Email.errors  %}
+                <span> {{errors}} </span>
+            {%endfor%}
+           </div>
+        {%else%}
+         {{ form.Email(class="form-control") }}
+
+        {%endif%}
+    </div>
+</fieldset>
+    <div class="form-group">
+        {{ form. soumettre(class="btn btn-primary") }}
+    </div>
+
+</form>
+ </div>
+{% endblock %}
+

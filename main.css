@@ -1,0 +1,111 @@
+/* Style général */
+body {
+  background-color: #121212; /* noir profond */
+  color: #f0f0f0; /* texte clair pour lisibilité */
+  margin-top: 5rem;
+  font-family: Arial, sans-serif;
+  
+}
+
+/* Titres */
+h1, h2, h3, h4, h5, h6 {
+  color: #ffffff;
+}
+
+/* Barre de navigation personnalisée */
+.bg-steel {
+  background-color: #1f2c36; /* ton plus sombre que le fond général */
+}
+
+.entete-du-site .navbar-nav .nav-link {
+  color: #cbd5db;
+  transition: color 0.3s ease;
+}
+
+.entete-du-site .navbar-nav .nav-link:hover {
+  color: #47e082;
+}
+
+.entete-du-site .navbar-nav .nav-link.active {
+  font-weight: 500;
+}
+
+/* Section de contenu */
+.content-section {
+  background: #1e1e1e; /* gris très foncé */
+  padding: 10px 20px;
+  border: 1px solid #2e2e2e;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Titres d'article */
+.article-title {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+a.article-title:hover {
+  color: #47e082;
+  text-decoration: none;
+}
+
+/* Contenu d'article */
+.article-content {
+  white-space: pre-line;
+  line-height: 1.6;
+  color: #dddddd;
+}
+
+/* Image d'article */
+.article-img {
+  height: 65px;
+  width: 65px;
+  margin-right: 16px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Métadonnées */
+.article-metadata {
+  padding-bottom: 1px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #3a3a3a;
+  font-size: 0.9rem;
+  color: #aaaaaa;
+}
+
+.article-metadata a:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Icônes SVG */
+.article-svg {
+  width: 25px;
+  height: 25px;
+  vertical-align: middle;
+  fill: #aaaaaa;
+}
+
+/* Image du compte utilisateur */
+.account-img {
+  height: 125px;
+  width: 125px;
+  margin-right: 20px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #444;
+}
+
+/* Titre du profil */
+.account-heading {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #ffffff;
+}
+.modal-body p {
+  color: black;
+}

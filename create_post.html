@@ -1,0 +1,36 @@
+{%extends "layOut.html" %} {%block content%}
+<div class="content-section">
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <fieldset class="form-group">
+      <legend class="border-bottom mb-4">Nouvelle publication {{legend}}</legend>
+
+      <div class="form-group">
+        {{ form.titre.label(class="form-label") }} {%if form.titre.errors %} {{
+        form.titre(class="form-control form-control-lg is-invalid")}}
+        <div class="invalid-feedback">
+          {% for errors in form.titre.errors %}
+          <span> {{errors}} </span>
+          {%endfor%}
+        </div>
+        {%else%} {{ form.titre(class="form-control") }} {%endif%}
+      </div>
+      <div class="form-group">
+        {{ form.contenu.label(class="form-label") }} {%if form.contenu.errors %}
+        {{ form.contenu(class="form-control form-control-lg is-invalid")}}
+        <div class="invalid-feedback">
+          {% for errors in form.contenu.errors %}
+          <span> {{errors}} </span>
+          {%endfor%}
+        </div>
+        {%else%} {{ form.contenu(class="form-control") }} {%endif%}
+      </div>
+    </fieldset>
+    <div class="form-group">{{ form. soumettre(class="btn btn-primary") }}</div>
+    <small class="text-muted ml-2">
+      <a href="#"> Avez vous ouliez votre mot de passe?</a>
+    </small>
+  </form>
+</div>
+  {% endblock %}
+

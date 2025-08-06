@@ -1,0 +1,84 @@
+<!-- jinja 2 : modèle flask nous permettant d'écrire du code dans html -->
+<!-- boucle for pour afficher les élements des différent post -->
+{%extends "layOut.html" %} {%block content%}
+<article class="media content-section">
+  <img
+    class="rounded-circle article-img"
+    src="{{url_for('static', filename='image/' + post.auteur.image_file)}}"
+  />
+  <div class="media-body">
+    <div class="article-metadata">
+      <a class="mr-2" href="{{url_for('user_posts', Prenoms  = post.auteur.Prenoms)}}">{{ post.auteur.Prenoms}}</a>
+      <small class="text-muted"
+        >{{ post.date_publication.strftime('%Y-%m-%d') }}</small
+      >
+      {% if post.auteur == current_user %}
+      <div>
+        <a
+          class="btn btn-secondary btn-sm mt-1 mb-1"
+          href="{{url_for('update_post' , post_id = post.id)}}"
+          >Mise a jour</a
+        >
+        <button
+          type="button"
+          class="btn btn-danger btn-sm m-1"
+          data-toggle="modal"
+          data-target="#deleteModal"
+        >
+          Supprimer
+        </button>
+      </div>
+
+      {%endif%}
+    </div>
+    <h2>
+      <a class="article-title" href="{{ url_for('post', post_id=post.id) }}"
+        >{{ post.titre }}</a
+      >
+    </h2>
+    <p class="article-content">{{ post.contenu }}</p>
+  </div>
+</article>
+
+<!-- MODAL DE SUPPRESSION -->
+<div
+  class="modal fade"
+  id="deleteModal"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="deleteModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="deleteModalLabel">Supprimer le post</h5>
+        <button
+          type="button"
+          class="close"
+          data-dismiss="modal"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <form method="POST" action="{{ url_for('delete_post', post_id=post.id) }}">
+        <div class="modal-body">
+          <p>Êtes-vous sûr de vouloir supprimer ce post ? Cette action est irréversible.</p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">
+            Annuler
+          </button>
+          <input type="submit" class="btn btn-danger" value="Supprimer le post" />
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}
